@@ -17,6 +17,7 @@ export function serializeSalesOrder(document, vendorPos = [], goodsReceipts = []
     customerPoNumber: order.customerPoNumber ?? '',
     customerId: String(order.customerId),
     customerName: order.customerName,
+    customerCode: order.customerCode ?? '',
     quotationId: String(order.quotationId),
     quotationNumber: order.quotationNumber,
     salesId: String(order.salesId),

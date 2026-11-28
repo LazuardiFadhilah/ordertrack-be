@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 const customerSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
+    code: { type: String, default: '' },
     address: { type: String, required: true, trim: true },
     contact: { type: String, required: true, trim: true },
     npwp: { type: String, required: true, match: /^\d{15,16}$/ },

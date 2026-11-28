@@ -35,6 +35,7 @@ const salesOrderSchema = new mongoose.Schema(
     customerPoNumber: { type: String, default: '' },
     customerId: { type: String, required: true },
     customerName: { type: String, required: true },
+    customerCode: { type: String, default: '' },
     quotationId: { type: String, required: true },
     quotationNumber: { type: String, required: true },
     salesId: { type: String, required: true },

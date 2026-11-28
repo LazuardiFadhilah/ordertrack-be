@@ -42,6 +42,7 @@ export function serializeCustomer(document) {
   const customer = plain(document);
   return {
     id: toId(customer),
+    code: customer.code ?? '',
     name: customer.name,
     address: customer.address,
     contact: customer.contact,

@@ -165,6 +165,8 @@ export function createQuotationService({ quotationModel, customerModel, salesOrd
       if (quotation.status !== 'SENT') throw conflict('Only SENT quotations can be converted');
 
       const input = validate(convertQuotationSchema, body);
+      const customer = await customerModel.findById(quotation.customerId).lean();
+      const customerCode = customer?.code ?? '';
       const claimed = await quotationModel
         .findOneAndUpdate({ _id: id, status: 'SENT' }, { $set: { status: 'CONVERTED' } }, { new: true })
         .lean();
@@ -177,6 +179,7 @@ export function createQuotationService({ quotationModel, customerModel, salesOrd
           customerPoNumber: input.customerPoNumber ?? '',
           customerId: String(quotation.customerId),
           customerName: quotation.customerName,
+          customerCode,
           quotationId: String(quotation._id),
           quotationNumber: quotation.number,
           salesId: quotation.createdBy.id,
